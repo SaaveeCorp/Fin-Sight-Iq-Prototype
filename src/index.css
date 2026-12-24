@@ -1,6 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 @import 'tailwindcss';
 
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #111c30;
+  --color-muted: #52627a;
+  --color-line: #e3e9f1;
+  --color-canvas: #f6f8fb;
+  --color-terminal: #152033;
+  --color-accent: #2458df;
+  --color-gain: #08784f;
+  --color-loss: #bd303b;
+}
+
 @layer base {
+  body { @apply bg-canvas text-ink font-sans; }
+  button:not(:disabled), select { cursor: pointer; }
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
