@@ -1,16 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap');
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Manrope', 'Inter', ui-sans-serif, sans-serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: 'Newsreader', Georgia, serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --color-ink: #16172a;
-  --color-muted: #55596e;
-  --color-line: #e3e4ed;
-  --color-canvas: #f5f5fa;
-  --color-terminal: #141426;
-  --color-accent: #5034cb;
+  --color-ink: #182c27;
+  --color-muted: #4e625a;
+  --color-line: #dde4db;
+  --color-canvas: #f4f5ef;
+  --color-terminal: #102721;
+  --color-terminal-line: #36534a;
+  --color-terminal-muted: #c0d2ca;
+  --color-terminal-raised: #1c392f;
+  --color-accent: #14604e;
+  --color-wash: #e9f2e9;
+  --color-gold: #e6c88e;
   --color-gain: #08784f;
   --color-loss: #bd303b;
 }

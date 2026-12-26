@@ -1,5 +1,4 @@
 import { stocks, num, signed } from './market'
-import type { Stock } from './market'
 
 export const monthNames=Array.from({length:12},(_,i)=>new Date(2025,i,1).toLocaleDateString('en-IN',{month:'long'}))
 const round=(n:number)=>Math.round(n*100)/100
@@ -58,20 +57,26 @@ export function performanceNote(row:PerformanceRow){
 
 export function seasonalFor(month:number,currentYear:number){
   const season=seasonFor(month), theme=seasonData[season]
-  const entries=theme.symbols.flatMap(symbol=>{
-    const index=stocks.findIndex(s=>s.symbol===symbol)
-    if(index<0)return []
-    const research=cases[symbol]
+  const entries=stocks.map((s,index)=>{
+    const research=cases[s.symbol]??null
+    const businessSeason=(Object.keys(seasonData) as (keyof typeof seasonData)[]).find(key=>seasonData[key].symbols.some(symbol=>symbol===s.symbol))??null
+    const inSeason=businessSeason===season
     const history=Array.from({length:5},(_,i)=>{
       const year=currentYear-5+i
-      return {label:String(year),value:sampleReturn(index,year,month),sales:research.base+((year*13+index*7)%23)-11}
+      return {label:String(year),value:sampleReturn(index,year,month),sales:research&&inSeason?research.base+((year*13+index*7)%23)-11:null}
     })
     const wins=history.filter(r=>r.value>0).length
-    const salesRise=history.filter(r=>r.sales>0).length
+    const salesPoints=history.flatMap(r=>r.sales===null?[]:[r.sales])
+    const salesRise=salesPoints.filter(r=>r>0).length
     const average=round(history.reduce((a,r)=>a+r.value,0)/history.length)
-    const salesAverage=round(history.reduce((a,r)=>a+r.sales,0)/history.length)
-    const recommendation=wins>=4&&salesRise>=4?'Research candidate':wins>=2?'Watch for confirmation':'Demand may not translate to returns'
-    return [{s:stocks[index] as Stock,research,history,wins,salesRise,average,salesAverage,recommendation}]
-  }).sort((a,b)=>b.wins-a.wins||b.average-a.average)
-  return {season,theme,entries}
+    const salesAverage=salesPoints.length?round(salesPoints.reduce((a,r)=>a+r,0)/salesPoints.length):null
+    const recommendation=!inSeason?(businessSeason?'Outside demand window':'No seasonal thesis'):wins>=4&&salesRise>=4?'Research candidate':wins>=2?'Watch for confirmation':'Mixed price history'
+    return {s,research,businessSeason,inSeason,history,wins,salesRise,average,salesAverage,recommendation}
+  }).sort((a,b)=>Number(b.inSeason)-Number(a.inSeason)||b.wins-a.wins||b.average-a.average)
+  const sectors=[...new Set(stocks.map(s=>s.sector))].map(name=>{
+    const group=entries.filter(row=>row.s.sector===name)
+    return {name,count:group.length,matches:group.filter(row=>row.inSeason).length}
+  }).sort((a,b)=>b.matches-a.matches||a.name.localeCompare(b.name))
+  return {season,theme,entries,sectors}
 }
+export type SeasonalEntry=ReturnType<typeof seasonalFor>['entries'][number]
