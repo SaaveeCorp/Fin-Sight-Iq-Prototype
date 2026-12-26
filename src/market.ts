@@ -27,6 +27,14 @@ const rows: [string,string,string,number,number,number,number,string][] = [
   ['MARUTI','Maruti Suzuki','Automobile',12307.25,-1.25,1.1,387000,'red'],
   ['HCLTECH','HCL Technologies','Technology',1673.20,-1.14,3.6,454000,'green'],
   ['BHARTIARTL','Bharti Airtel','Telecom',1852.45,-1.05,3.8,1080000,'red'],
+  ['VOLTAS','Voltas','Consumer Durables',1268.40,1.24,2.1,41900,'blue'],
+  ['VBL','Varun Beverages','FMCG',512.80,0.88,4.5,173000,'blue'],
+  ['M&M','Mahindra & Mahindra','Automobile',2984.65,1.41,3.6,371000,'red'],
+  ['COROMANDEL','Coromandel International','Agri Inputs',2240.30,-0.68,0.7,65800,'green'],
+  ['TITAN','Titan Company','Retail',3519.20,1.12,1.4,312000,'amber'],
+  ['TRENT','Trent','Retail',5589.45,-0.82,1.6,199000,'violet'],
+  ['INDHOTEL','Indian Hotels Company','Hospitality',743.60,0.94,2.8,106000,'amber'],
+  ['PAGEIND','Page Industries','Apparel',42165.80,-0.49,0.04,47000,'violet'],
 ]
 export const stocks: Stock[] = rows.map(([symbol,name,sector,price,change,volume,cap,tone]) => ({symbol,name,sector,price,change,volume,cap,tone}))
 export const stock = (symbol: string) => stocks.find(s => s.symbol === symbol) ?? stocks[0]
