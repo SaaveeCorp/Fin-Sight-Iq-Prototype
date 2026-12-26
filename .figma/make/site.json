@@ -1,1 +1,10 @@
-{}
+{
+  "description": "A prototyping workspace for turning ideas into interactive concepts, helping teams explore and share early product experiences.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
